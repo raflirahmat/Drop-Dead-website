@@ -1,0 +1,958 @@
+/* ==========================================================================
+   RESET & BASE STYLES
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f9f9f9;
+  color: #1a1a1a;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+/* ==========================================================================
+   NAVBAR & LOGO BARU
+   ========================================================================== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 6%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Container untuk menyatukan logo gambar dan teks ke samping */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Jarak antara gambar logo dan tulisan Drop Dead */
+}
+
+/* Mengatur ukuran dan bentuk gambar logo agar bulat sempurna */
+.logo-img {
+  width: 45px; /* Lebar logo */
+  height: 45px; /* Tinggi logo harus sama dengan lebar */
+  object-fit: cover; /* Memastikan gambar terpotong rapi di dalam lingkaran */
+  border-radius: 50%; /* Mengubah kotak menjadi lingkaran sempurna */
+  border: 2px solid #1a1a1a; /* Opsional: memberi garis tepi hitam tipis seperti di gambar */
+}
+
+/* Mengatur gaya tulisan Drop Dead */
+.logo-text {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #1a1a1a;
+}
+
+.logo-text span {
+  color: #ff3e3e; /* Warna merah untuk titik setelah tulisan */
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #ff3e3e;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links li {
+  margin: 0 20px;
+}
+
+.nav-links a {
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #ff3e3e;
+}
+
+.nav-icons {
+  font-size: 20px;
+}
+
+.cart-icon {
+  position: relative;
+}
+
+.cart-count {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background-color: #ff3e3e;
+  color: white;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+/* ==========================================================================
+   HERO BANNER
+   ========================================================================== */
+.hero {
+  height: 60vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url("https://via.placeholder.com/1200x600?text=Banner+Toko+Online")
+      no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  padding: 0 20px;
+}
+
+.hero-content h2 {
+  font-size: 42px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.hero-content p {
+  font-size: 18px;
+  margin-bottom: 25px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-shop {
+  background-color: #ffffff;
+  color: #1a1a1a;
+  padding: 12px 30px;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.btn-shop:hover {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   KODE FILTER FIXED & TOMBOL RAPI DI TENGAH
+   ========================================================================== */
+
+/* 1. MENYEMBUNYIKAN RADIO BUTTON (Lingkaran bulat bawaan browser) */
+input[name="kategori-filter"] {
+  display: none !important;
+}
+
+/* 2. MENGATUR BARIS TOMBOL AGAR PAS DI TENGAH */
+.filter-buttons {
+  display: flex;
+  justify-content: center; /* Membuat tombol sejajar di tengah */
+  align-items: center;
+  gap: 15px; /* Jarak antar tombol */
+  margin: 30px 0 50px 0; /* Jarak atas dan bawah */
+  flex-wrap: wrap; /* Supaya responsif di HP */
+}
+
+/* 3. DESAIN TOMBOL KOTAK (Kembali seperti semula) */
+.btn-filter {
+  padding: 10px 24px;
+  background-color: #ffffff;
+  border: 2px solid #e0e0e0;
+  color: #1a1a1a;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  font-size: 14px;
+  display: inline-block;
+}
+
+.btn-filter:hover {
+  border-color: #1a1a1a;
+}
+
+/* 4. WARNA TOMBOL SAAT AKTIF (Hitam murni saat diklik) */
+#all:checked ~ .filter-buttons label[for="all"],
+#tshirt:checked ~ .filter-buttons label[for="tshirt"],
+#celana:checked ~ .filter-buttons label[for="celana"],
+#aksesoris:checked ~ .filter-buttons label[for="aksesoris"],
+#hoodie:checked ~ .filter-buttons label[for="hoodie"] {
+  background-color: #1a1a1a;
+  border-color: #1a1a1a;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   LOGIKA NYALA-MATI PRODUK (Sistem Saring)
+   ========================================================================== */
+
+/* Jika tombol T-Shirt aktif, sembunyikan celana, aksesoris, hoodie */
+#tshirt:checked ~ .products-grid .product-card:not(.item-tshirt) {
+  display: none;
+}
+
+/* Jika tombol Celana aktif, sembunyikan tshirt, aksesoris, hoodie */
+#celana:checked ~ .products-grid .product-card:not(.item-celana) {
+  display: none;
+}
+
+/* Jika tombol Aksesoris aktif, sembunyikan tshirt, celana, hoodie */
+#aksesoris:checked ~ .products-grid .product-card:not(.item-aksesoris) {
+  display: none;
+}
+
+/* Jika tombol Hoodie aktif, sembunyikan tshirt, celana, aksesoris */
+#hoodie:checked ~ .products-grid .product-card:not(.item-hoodie) {
+  display: none;
+}
+
+/* JIKA TOMBOL SEMUA AKTIF, TAMPILKAN SEMUANYA */
+#all:checked ~ .products-grid .product-card {
+  display: block !important;
+}
+
+/* ==========================================================================
+   PENGATURAN GRID DAN DESAIN KARTU PRODUK (MENGEMBALIKAN TAMPILAN)
+   ========================================================================= */
+
+/* 1. Mengatur kontainer utama agar membongkar produk ke samping (Grid) */
+.products-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+  gap: 30px !important;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+/* 2. Mengembalikan desain kotak putih pada kartu produk */
+.product-card {
+  background-color: #ffffff !important;
+  border: 1px solid #eeeeee !important;
+  padding: 0 0 20px 0; /* Memberikan ruang di bawah tombol */
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Efek angkat saat kartu produk disorot mouse */
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* 3. Mengunci ukuran gambar produk */
+.product-image img {
+  width: 100% !important;
+  height: 350px !important;
+  object-fit: cover !important;
+  display: block;
+}
+
+/* 4. Mengatur teks informasi di dalam produk */
+.product-info {
+  padding: 20px !important;
+}
+
+.category {
+  font-size: 11px;
+  color: #888888;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.product-name {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  height: 44px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.price {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ff3e3e;
+  margin-bottom: 15px;
+}
+
+/* 5. Merapikan tombol aksi (Tambah Keranjang & Beli) */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.btn-cart,
+.btn-buy {
+  width: 100%;
+  padding: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.btn-cart {
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+.btn-buy {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+.btn-buy:hover {
+  background-color: #ff3e3e;
+}
+
+/* Menggeser judul Koleksi Produk tepat ke tengah halaman */
+.section-title {
+  text-align: center !important;
+  font-size: 28px;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #1a1a1a;
+}
+
+/* ==========================================================================
+   PERBAIKAN JUDUL KOLEKSI PRODUK (PAS DI TENGAH & BERSIH)
+   ========================================================================== */
+.section-title {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1.5px !important;
+  color: #1a1a1a !important;
+  margin: 40px auto 20px auto !important; /* Jarak atas 40px, bawah 20px */
+  position: relative !important;
+  text-shadow: none !important; /* Menghilangkan bayangan teks bertumpuk */
+}
+
+/* Menggeser teks copyright di footer tepat ke tengah halaman */
+footer {
+  background-color: #1a1a1a !important;
+  color: #ffffff !important;
+  text-align: center !important; /* Memaksa teks ke tengah */
+  padding: 30px !important;
+  font-size: 14px !important;
+  margin-top: 60px !important;
+  clear: both !important;
+}
+
+/* ==========================================================================
+   BAGIAN 1: PENGATURAN DEFAULT UTUK LAPTOP / DEKSTOP
+   ========================================================================== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 6%;
+  background-color: #ffffff;
+  position: relative;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Base Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo-text {
+  color: #1a1a1a !important;
+  font-size: 22px;
+  font-weight: 800;
+  font-family: "Poppins", sans-serif;
+  line-height: 1;
+}
+.dot-red {
+  color: #ff3e3e !important;
+}
+
+/* Menu Navigasi Laptop Memanjang di Tengah */
+.nav-menu {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+.nav-links {
+  display: flex;
+  gap: 35px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.nav-links a {
+  text-decoration: none;
+  color: #1a1a1a;
+  font-weight: 600;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+/* Grup Sisi Kanan Laptop */
+.nav-right-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Sembunyikan Tombol Hamburger & Checkbox saat di Laptop */
+.menu-checkbox,
+.menu-icon {
+  display: none !important;
+}
+
+/* ==========================================================================
+   BAGIAN 2: MEDIA QUERY KHUSUS LAYAR HP (MAX-WIDTH: 768px)
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+  /* Memaksa Navbar HP Tetap Satu Baris (Logo di kiri, Menu Grup di kanan) */
+  .navbar {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 15px 5% !important;
+  }
+
+  .navbar .logo {
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+  }
+
+  .logo-text {
+    font-size: 20px !important; /* Biar teks Drop Dead tidak patah di HP */
+    white-space: nowrap !important; /* Mengunci teks agar tidak turun ke bawah */
+  }
+
+  /* Memaksa Grup Kanan Tetap Berjejer Horizontal */
+  .nav-right-group {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 15px !important;
+  }
+
+  /* Memunculkan Tombol Hamburger Hanya di HP */
+  .menu-icon {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    cursor: pointer !important;
+  }
+  .menu-icon span {
+    display: block !important;
+    width: 22px !important;
+    height: 3px !important;
+    background-color: #1a1a1a !important;
+    transition: all 0.3s ease !important;
+  }
+
+  /* SEMBUNYIKAN MENU TULISAN LAPTOP DAN UBAH MENJADI DROPDOWN */
+  .nav-menu {
+    display: block !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    width: 100% !important;
+    background-color: #ffffff !important;
+    border-top: 1px solid #eeeeee !important;
+    max-height: 0 !important; /* Mengunci menu agar tertutup */
+    overflow: hidden !important;
+    transition: max-height 0.4s ease-in-out !important;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  .nav-links {
+    flex-direction: column !important; /* Berjejer ke bawah saat dropdown kebuka */
+    padding: 20px 0 !important;
+    gap: 20px !important;
+    align-items: center !important;
+  }
+
+  /* LOGIKA DIKLIK: Dropdown kebuka jika hamburger disentuh */
+  .menu-checkbox:checked ~ .nav-menu {
+    max-height: 250px !important;
+  }
+
+  /* Animasi Hamburger Berubah Jadi Silang (X) */
+  .menu-checkbox:checked ~ .nav-right-group .menu-icon span:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 5px) !important;
+  }
+  .menu-checkbox:checked ~ .nav-right-group .menu-icon span:nth-child(2) {
+    opacity: 0 !important;
+  }
+  .menu-checkbox:checked ~ .nav-right-group .menu-icon span:nth-child(3) {
+    transform: rotate(45deg) translate(-5px, -5px) !important;
+  }
+}
+
+/* ==========================================================================
+   PENGATURAN TOMBOL FILTER (BIAR TETAP SEJAJAR SATU BARIS & PAS)
+   ========================================================================== */
+.filter-buttons {
+  display: flex !important;
+  flex-wrap: nowrap !important; /* KUNCI MATI: Melarang tombol patah ke bawah */
+  justify-content: center !important; /* Membuat barisan tombol tetap di tengah */
+  gap: 8px !important; /* Jarak antar tombol yang ideal */
+  margin: 30px auto !important;
+  padding: 0 10px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  overflow-x: auto !important; /* Antisipasi aman jika layar HP sangat kecil, bisa di-swipe */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Mengatur ukuran tombol agar lebih kecil dan pas */
+.btn-filter {
+  display: inline-block !important;
+  padding: 8px 14px !important; /* Mengecilkan ukuran kotak tombol */
+  font-size: 12px !important; /* Mengecilkan ukuran teks agar proporsional */
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 1px solid #e0e0e0;
+  background-color: #ffffff;
+  color: #1a1a1a;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap !important; /* Mencegah teks di dalam tombol patah dua baris */
+  text-align: center;
+}
+
+/* Efek Aktif / Hover */
+.btn-filter:hover {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  border-color: #1a1a1a;
+}
+
+/* ==========================================================================
+   PERBAIKAN KARTU PRODUK: JADI 2 KOLOM MENYAMPING RAPI DI HP
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+  /* 1. Mengubah Wadah Utama Menjadi Grid 2 Kolom */
+  .products-grid {
+    display: grid !important;
+    grid-template-columns: repeat(
+      2,
+      1fr
+    ) !important; /* Membagi rata 2 kolom menyamping */
+    gap: 12px !important; /* Jarak antar kotak produk */
+    padding: 0 12px !important; /* Jarak aman dari pinggir layar HP */
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 2. Menyesuaikan Ukuran Kartu Produk */
+  .product-card {
+    background: #ffffff !important;
+    border: 1px solid #eeeeee !important;
+    border-radius: 4px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important; /* Memaksa tinggi kotak produk seimbang */
+    margin: 0 !important;
+  }
+
+  /* 3. Mengunci Gambar Produk Agar Proporsional (Tidak Hilang/Melar) */
+  .product-image {
+    width: 100% !important;
+    height: 180px !important; /* Mengunci tinggi gambar di HP agar seragam */
+    background-color: #f5f5f5 !important;
+    overflow: hidden !important;
+  }
+
+  .product-image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important; /* Memaksa gambar pas di dalam kotak tanpa distorsi */
+  }
+
+  /* 4. Menata Informasi Teks Produk di HP */
+  .product-info {
+    padding: 10px !important; /* Memperkecil ruang padding dalam */
+    display: flex !important;
+    flex-direction: column !important;
+    flex-grow: 1 !important;
+  }
+
+  .category {
+    font-size: 10px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .product-name {
+    font-size: 13px !important; /* Mengecilkan teks nama produk agar muat */
+    line-height: 1.3 !important;
+    height: 34px !important; /* Mengunci tinggi teks agar nama yang panjang tidak merusak layout */
+    overflow: hidden !important;
+    margin-bottom: 6px !important;
+    color: #1a1a1a !important;
+  }
+
+  .price {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    margin-top: auto !important; /* Memaksa posisi harga selalu di bawah */
+    margin-bottom: 10px !important;
+  }
+
+  /* 5. Mengecilkan Tombol Aksi di HP */
+  .action-buttons {
+    display: flex !important;
+    flex-direction: column !important; /* Tombol bertumpuk vertikal di dalam kartu */
+    gap: 6px !important;
+  }
+
+  .btn-cart,
+  .btn-buy {
+    width: 100% !important;
+    padding: 8px 0 !important; /* Membuat tombol lebih tipis dan pas */
+    font-size: 11px !important; /* Mengecilkan ukuran teks tombol */
+    text-align: center !important;
+    border-radius: 3px !important;
+  }
+}
+
+/* ==========================================================================
+   HERO BANNER: OVERLAY DIKURINGIN BIAR JAUH LEBIH TERANG
+   ========================================================================== */
+.hero {
+  /* Mengubah opacity dari 0.6 menjadi 0.25 agar foto tidak gelap gulita */
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
+    url("img/baner\ drop\ dead.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  color: #ffffff !important;
+  padding: 140px 20px !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero p {
+  color: #ffffff !important;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6); /* Efek bayangan biar teks tetep terbaca */
+}
+
+/* ==========================================================================
+   PERBAIKAN AKTIVASI KLIK TOMBOL FILTER DI HP
+   ========================================================================== */
+.filter-buttons {
+  position: relative !important;
+  z-index: 10 !important; /* Memaksa tombol naik ke lapisan paling atas agar bisa diklik */
+  pointer-events: auto !important; /* Memastikan elemen merespon sentuhan/klik */
+}
+
+@media screen and (max-width: 768px) {
+  .filter-buttons {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important; /* Mengubah ke start agar scroll-x di HP lancar */
+    gap: 8px !important;
+    overflow-x: auto !important; /* Mengaktifkan fitur geser jika layar hp sempit */
+    padding: 10px 15px !important;
+    margin: 20px 0 !important;
+  }
+
+  .btn-filter {
+    flex: 0 0 auto !important; /* Mencegah tombol menyusut berantakan di HP */
+    cursor: pointer !important;
+    -webkit-tap-highlight-color: transparent; /* Menghilangkan efek kotak biru bawaan HP saat diklik */
+  }
+}
+
+/* Efek saat tombol kategori aktif diklik */
+.btn-filter.active {
+  background-color: #1a1a1a !important;
+  color: #ffffff !important;
+  border-color: #1a1a1a !important;
+}
+
+/* ==========================================================================
+   DESAIN SIDEBAR KERANJANG BELANJA (TEMPEL DI PALING BAWAH)
+   ========================================================================== */
+.cart-sidebar {
+  position: fixed !important;
+  top: 0 !important;
+  right: -400px; /* Sembunyikan di luar layar kanan secara default */
+  width: 380px;
+  height: 100vh !important;
+  background-color: #ffffff !important;
+  box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1) !important;
+  z-index: 2000 !important; /* Di atas elemen apa pun */
+  display: flex;
+  flex-direction: column;
+  transition: right 0.3s ease-in-out !important;
+}
+
+/* Saat Keranjang Aktif Terbuka */
+.cart-sidebar.open {
+  right: 0 !important;
+}
+
+.cart-sidebar-header {
+  padding: 20px !important;
+  border-bottom: 1px solid #eeeeee !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-sidebar-header h3 {
+  margin: 0 !important;
+  font-size: 18px !important;
+  font-weight: 700;
+}
+
+.close-cart-btn {
+  background: none !important;
+  border: none !important;
+  font-size: 28px !important;
+  cursor: pointer !important;
+  color: #1a1a1a !important;
+}
+
+/* Area Daftar Isi Produk */
+.cart-items-container {
+  flex: 1 !important;
+  overflow-y: auto !important; /* Bisa di-scroll kalau belanjaan banyak */
+  padding: 20px !important;
+}
+
+.empty-cart-text {
+  text-align: center;
+  color: #888888;
+  margin-top: 40px;
+}
+
+/* Item Produk di Dalam Keranjang */
+.cart-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 15px !important;
+  margin-bottom: 20px !important;
+  padding-bottom: 15px !important;
+  border-bottom: 1px solid #f5f5f5 !important;
+}
+
+.cart-item-img {
+  width: 60px !important;
+  height: 60px !important;
+  object-fit: cover !important;
+  border-radius: 4px;
+}
+
+.cart-item-details {
+  flex: 1 !important;
+}
+
+.cart-item-title {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  margin: 0 0 4px 0 !important;
+  color: #1a1a1a;
+}
+
+.cart-item-price {
+  font-size: 13px !important;
+  color: #ff3e3e !important;
+  font-weight: 600;
+}
+
+/* Bagian Bawah Keranjang */
+.cart-sidebar-footer {
+  padding: 20px !important;
+  border-top: 1px solid #eeeeee !important;
+  background-color: #fafafa !important;
+}
+
+.cart-total-group {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.btn-checkout {
+  width: 100% !important;
+  padding: 12px 0 !important;
+  background-color: #1a1a1a !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  letter-spacing: 1px;
+}
+
+/* Lapisan Gelap Latar Belakang */
+.cart-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background-color: rgba(0, 0, 0, 0.4) !important;
+  z-index: 1999 !important;
+  display: none !important;
+}
+
+.cart-overlay.open {
+  display: block !important;
+}
+
+/* Responsif Layar HP Semaksimalkan Lebar */
+@media screen and (max-width: 768px) {
+  .cart-sidebar {
+    width: 100% !important; /* Full screen di HP saat dibuka */
+    right: -100%;
+  }
+}
+
+/* ==========================================================================
+   PENGUNCIAN TOTAL LAYOUT LAPTOP (GAMBAR DI ATAS, TEKS DI BAWAH)
+   ========================================================================== */
+
+/* Memaksa Grid Utama Laptop Berjejer 4 Kolom Pas */
+main .products-grid,
+div.products-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, Imfr) !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 30px !important;
+  padding: 20px 6% !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* KUNCI UTAMA: Memaksa isi kartu produk kembali vertikal ke bawah (Laptop) */
+main .products-grid .product-card,
+.products-grid .product-card {
+  display: flex !important;
+  flex-direction: column !important; /* GAMBAR DI ATAS, TEKS DI BAWAH */
+  background: #ffffff !important;
+  border: none !important;
+  height: 100% !important;
+  width: 100% !important;
+}
+
+/* Memastikan wadah gambar mengambil porsi atas penuh */
+.products-grid .product-card .product-image {
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+}
+
+.products-grid .product-card .product-image img {
+  width: 100% !important;
+  height: auto !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* Memastikan informasi teks berada di bawah gambar */
+.products-grid .product-card .product-info {
+  padding: 15px 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex-grow: 1 !important;
+}
+
+/* Tombol aksi tetap rapi di paling bawah kartu */
+.products-grid .product-card .action-buttons {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  margin-top: auto !important; /* Dorong tombol ke paling bawah */
+}
+
+/* --- [ MOBILE ] Menjaga Tampilan HP Tetap Safe 2 Kolom --- */
+@media screen and (max-width: 768px) {
+  main .products-grid,
+  div.products-grid {
+    grid-template-columns: repeat(2, 1fr) !important; /* 2 Kolom di HP */
+    gap: 12px !important;
+    padding: 0 12px !important;
+  }
+
+  .products-grid .product-card {
+    flex-direction: column !important; /* Tetap vertikal atas-bawah di HP */
+    border: 1px solid #eeeeee !important;
+  }
+
+  .products-grid .product-card .product-image {
+    height: 180px !important; /* Kunci tinggi foto khusus HP */
+  }
+
+  .products-grid .product-card .product-image img {
+    height: 100% !important;
+  }
+
+  .products-grid .product-card .product-info {
+    padding: 10px !important;
+  }
+
+  .products-grid .product-card .product-name {
+    font-size: 13px !important;
+    height: 34px !important;
+    overflow: hidden !important;
+  }
+
+  .products-grid .product-card .price {
+    font-size: 14px !important;
+  }
+
+  .products-grid .product-card .btn-cart,
+  .products-grid .product-card .btn-buy {
+    padding: 8px 0 !important;
+    font-size: 11px !important;
+  }
+}
